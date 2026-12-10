@@ -609,13 +609,13 @@
 
   // One session as a clickable chip. Clicking goes to ticket.html?session=<id>, which jumps to
   // that session and opens its booking (or waitlist / closed) flow — this page never books.
-  // Visual state: 'Ran' (past), 'Signups closed' (inside the 24-hour cutoff), 'Full', or seats left.
+  // Visual state: 'Ran' (past), 'Signups closed' (inside the 24-hour cutoff), 'Full', or 'Seats open' (never a count).
   function chip(e) {
     var s = e.s;
     var locked = s.bookable === false, full = s.seats_left <= 0;
     var state = locked ? (s.started ? 'Ran' : 'Signups closed')
               : full ? 'Full &middot; waitlist'
-              : s.seats_left + ' left';
+              : 'Seats open';
     var cls = 'cal-chip day-' + e.day.toLowerCase() + (locked ? ' locked' : '') + (full ? ' full' : '');
     var tip = s.course_name + ' — ' + e.day + ' ' + MONTHS[+e.k.slice(5, 7) - 1].slice(0, 3) + ' ' +
               (+e.k.slice(8)) + ' at ' + e.time + ' Central (' + (s.duration_min || 90) + ' min)';

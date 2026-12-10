@@ -281,7 +281,7 @@ function renderOrder() {
       ' <button class="ol-x" title="Remove this seat">&times; remove</button></span></div>' +
       '<p class="meta">' + (open
         ? 'Choose your date later — book any session with this code.'
-        : sessionWhen(s) + ' &nbsp;·&nbsp; ' + s.seats_left + ' of ' + s.capacity + ' seats left') +
+        : sessionWhen(s) + ' &nbsp;·&nbsp; ' + (s.seats_left > 0 ? 'Seats open' : 'Full')) +
       '</p>' +
       '<div class="assign-row"><label>Ticket goes to:</label>' +
       '<input class="r-name" placeholder="Attendee name (blank = you)" autocomplete="off">' +
